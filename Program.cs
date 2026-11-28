@@ -1,6 +1,4 @@
-﻿// Probe.Run();
-
-Hero yaroslav = new Hero("Ярослав", 100);
+﻿Hero yaroslav = new Hero("Ярослав", 100);
 Hero anastasia = new Hero("Анастасия", 90);
 Hero artem = new Hero("Артём", 120);
 Hero alexander = new Hero("   Александр   ", 150);
@@ -42,9 +40,8 @@ Console.WriteLine(floatQuest.GetInfo());
 Console.WriteLine(sergey.GetInfo());
 
 
-// --- Блок личного проекта Product ---
 Console.WriteLine();
-Console.WriteLine(">>> Мой собственный класс Product <<<");
+Console.WriteLine("класс Product");
 List<Product> products = new List<Product>();
 products.Add(new Product("Чебурек", 100));
 products.Add(new Product("Пирожок", 50));
@@ -65,3 +62,19 @@ foreach (Product p in products) {
 Console.WriteLine($"Товаров с количеством >= 50: {countBig}");
 products[0].Restock(10);
 Console.WriteLine($"После Restock(10) через список: {products[0].Quantity}");
+
+Console.WriteLine();
+Console.WriteLine(">>> Операция продажи (Sale) <<<");
+
+Product cheburek = products[0]; 
+Console.WriteLine($"До продажи: {cheburek.Quantity}");
+
+Sale mySale = new Sale(1);
+Console.WriteLine($"Начало продажи: {mySale.TryStart(cheburek)}");
+Console.WriteLine($"Повторное начало: {mySale.TryStart(cheburek)}"); 
+
+Console.WriteLine($"Завершение продажи: {mySale.TryFinish()}");
+Console.WriteLine($"После продажи: {cheburek.Quantity}"); 
+
+Console.WriteLine($"Повторное завершение: {mySale.TryFinish()}");
+Console.WriteLine($"После повтора: {cheburek.Quantity}"); 
